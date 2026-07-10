@@ -22,6 +22,16 @@ metadata:
 
 Turns a raw lead export into a send-ready enriched CSV. The personalization is **structural** — each lead is routed to the right argument (which pain, which product angle, which voice) using the columns already in the file plus one researched fact per company. Copy stays as one template per segment; the data slots into the argument, so it survives a 600-lead send.
 
+## Writing or editing campaign copy — READ FIRST
+
+**Before writing, editing, or reviewing ANY campaign copy — email body, SMS, subject line, or a `compose` template in the config — read `references/copy-rules.md` in full.** This applies whether a human or an AI is drafting.
+
+It is the contract for the `pz_*` fields. The four rules that break real sends if ignored:
+1. Config templates use `{single}` braces (resolved by `enrich.py`); sending tools use `{{double}}` braces (resolved by Smartlead). Mixing them silently produces literal `{{...}}` in emails.
+2. Only ALWAYS-populated fields belong in a shared body. `pz_funding_line` is populated **20%** of the time; `pz_company_age` 98% — both leave grammatical holes in a shared template. They are **filters**, not merge tags.
+3. `pz_pain_line` is a lowercase sentence *fragment*, `pz_size_phrase` already contains its article, `pz_role` is mixed-case (`CEO` but `owner`). Each needs a specific grammatical slot.
+4. `pz_first_line_email` already contains the name and the pain line. **One personalized element per email** — don't stack fields after it.
+
 ## What you need before running
 1. **The CSV** — a ZoomInfo person export (or anything with First Name, Job Title, Company Name, Website, Employees, Founded Year, SIC/NAICS, state, funding columns). The script is tolerant of missing columns.
 2. **A config** — the campaign definition. Default is `config/contractor-gl.json` (contractor general liability). **Before the first real run, open it and fill in `offer.agency_name`, `offer.sender_first_name`, and review the pain lines.** Copy it to a new file per campaign/client rather than editing the default in place.
@@ -82,6 +92,7 @@ Works for Smartlead, Instantly, GoJiberry, Lemlist — any tool that turns unrec
 - `report.md` names anything the run couldn't personalize — never present a list as fully covered when the web pass had misses.
 
 ## Files
-- `scripts/enrich.py` — the engine (derive + finalize). No config edits needed here.
+- `scripts/enrich.py` — the engine (derive / finalize / export). No edits needed here.
 - `config/contractor-gl.json` — the contractor-GL campaign. Copy + edit per offer.
+- `references/copy-rules.md` — **the contract for using `pz_*` fields in copy. Read before writing any copy.**
 - `references/columns.md` — what every `pz_*` column means and the merge-tag cheat sheet.
