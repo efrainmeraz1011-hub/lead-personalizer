@@ -1,9 +1,17 @@
 {
   "name": "lead-personalizer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn a raw ZoomInfo/lead CSV into a send-ready enriched CSV with per-lead email + SMS personalization, a QA gate, and segment routing. Built for insurance/coverage campaigns (contractor general liability by default).",
   "author": {
     "name": "Efrain Meraz"
   },
-  "keywords": ["leads", "zoominfo", "cold-email", "sms", "personalization", "insurance", "outreach"]
+  "keywords": [
+    "leads",
+    "zoominfo",
+    "cold-email",
+    "sms",
+    "personalization",
+    "insurance",
+    "outreach"
+  ]
 }

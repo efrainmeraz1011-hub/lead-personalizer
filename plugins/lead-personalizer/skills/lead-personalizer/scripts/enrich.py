@@ -461,11 +461,80 @@ def finalize(args):
         "report_md": repfile,
     }, indent=2))
 
+# ------------------------------------------------------------------ export
+
+# What the sender actually needs. Everything else is noise in the UI.
+# pz_sms_opener is deliberately EXCLUDED from email-tool exports (wrong channel, TCPA).
+SMARTLEAD_MAP = [
+    ("email",                "Email Address"),
+    ("first_name",           "First Name"),
+    ("last_name",            "Last Name"),
+    ("company_name",         "Company Name"),
+    ("website",              "Website"),
+    ("pz_first_line_email",  "pz_first_line_email"),
+    ("pz_trade",             "pz_trade"),
+    ("pz_pain_line",         "pz_pain_line"),
+    ("pz_role",              "pz_role"),
+    ("pz_state_abbr",        "pz_state_abbr"),
+    ("pz_group_size_bucket", "pz_group_size_bucket"),
+    ("pz_tenure_bucket",     "pz_tenure_bucket"),
+    ("pz_founder_flag",      "pz_founder_flag"),
+    ("pz_funding_line",      "pz_funding_line"),
+]
+
+def export(args):
+    with open(args.enriched, encoding="utf-8-sig", errors="replace") as f:
+        rows = list(csv.DictReader(f))
+
+    out_rows, held = [], []
+    for r in rows:
+        flags = (r.get("pz_qa_flags","") or "")
+        email = (r.get("Email Address","") or "").strip()
+        reason = None
+        if not email:
+            reason = "no email address"
+        elif "low accuracy" in flags and args.drop_flagged:
+            reason = "low accuracy grade"
+        elif not (r.get("pz_first_line_email","") or "").strip():
+            reason = "no composed opener"
+        if reason:
+            held.append((r.get("First Name","?"), r.get("Company Name","?"), reason))
+            continue
+        out_rows.append({dst: (r.get(src,"") or "").strip() for dst, src in SMARTLEAD_MAP})
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    out = os.path.join(args.out_dir, "smartlead.csv")
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=[d for d,_ in SMARTLEAD_MAP])
+        w.writeheader(); w.writerows(out_rows)
+
+    heldfile = ""
+    if held:
+        heldfile = os.path.join(args.out_dir, "held_back.csv")
+        with open(heldfile, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["first_name","company","reason"]); w.writerows(held)
+
+    print(json.dumps({
+        "uploadable": len(out_rows),
+        "held_back": len(held),
+        "smartlead_csv": out,
+        "held_back_csv": heldfile,
+        "merge_tags": [f"{{{{{d}}}}}" for d,_ in SMARTLEAD_MAP if d.startswith("pz_")],
+    }, indent=2))
+
 # ------------------------------------------------------------------ cli
 
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    ex = sub.add_parser("export")
+    ex.add_argument("--enriched", required=True)
+    ex.add_argument("--out-dir", required=True)
+    ex.add_argument("--drop-flagged", action="store_true",
+                    help="also hold back low-accuracy rows (default: keep them)")
+    ex.set_defaults(func=export)
 
     d = sub.add_parser("derive")
     d.add_argument("--in", dest="infile", required=True)

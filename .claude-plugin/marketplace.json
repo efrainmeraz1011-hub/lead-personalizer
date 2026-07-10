@@ -5,16 +5,24 @@
   },
   "metadata": {
     "description": "Pheidos marketing & outreach tooling for Claude Code.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "lead-personalizer",
       "source": "./plugins/lead-personalizer",
       "description": "Turn a raw ZoomInfo/lead CSV into a send-ready enriched CSV with per-lead email + SMS personalization. Built for insurance/coverage campaigns (contractor general liability by default).",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "marketing",
-      "keywords": ["leads", "zoominfo", "cold-email", "sms", "personalization", "insurance", "outreach"]
+      "keywords": [
+        "leads",
+        "zoominfo",
+        "cold-email",
+        "sms",
+        "personalization",
+        "insurance",
+        "outreach"
+      ]
     }
   ]
 }

@@ -72,9 +72,32 @@ For a different offer, copy the config, swap the pain tables and templates, and 
 ## Output
 
 - **`enriched.csv`** — your list plus all `pz_*` columns. `pz_first_line_email` and `pz_sms_opener` are the merge fields you send; the rest (`pz_role`, `pz_trade`, `pz_group_size_bucket`, `pz_multistate_flag`, tenure, funding) exist so you can **split leads into separate sequences**.
+- **`smartlead.csv`** — upload-ready. Only the columns a sender needs, with snake_case headers that become `{{merge_tags}}`. Unsendable rows are held back.
+- **`held_back.csv`** — who was excluded and why (no email, no opener, low accuracy).
 - **`report.md`** — web-fact hit rate, which hook each lead got, segment counts, and the QA-flag list to review before sending.
 
 See `references/columns.md` for every column and the full merge-tag cheat sheet.
+
+## Sending it (Smartlead, Instantly, GoJiberry, Lemlist)
+
+Any tool that turns unrecognized CSV headers into custom variables works the same way. Upload `smartlead.csv`, map `email` / `first_name` / `last_name` / `company_name` to the built-in fields, and let the `pz_*` columns come through as custom variables.
+
+Then your entire sequence body is one template:
+
+```
+{{pz_first_line_email}}
+
+We place {{pz_trade}} contractors on GL specifically — most operators
+your size find 15–20% in premium, or a gap their GC's auditor would flag.
+
+Send your dec page and I'll have a number back to you in a day.
+```
+
+You write the email once. The first line is different for every lead. Because the pipeline's fallback cascade guarantees `pz_first_line_email` is never empty, you don't need sender-side fallback values for it.
+
+Available merge tags: `{{pz_first_line_email}}` `{{pz_trade}}` `{{pz_pain_line}}` `{{pz_role}}` `{{pz_state_abbr}}` `{{pz_group_size_bucket}}` `{{pz_tenure_bucket}}` `{{pz_founder_flag}}` `{{pz_funding_line}}`
+
+> `{{pz_funding_line}}` is intentionally blank for most leads. Never put it in the body of a shared template — use it as a **filter** to build a funded-leads campaign instead.
 
 ## Guardrails
 

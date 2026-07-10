@@ -60,8 +60,18 @@ python3 scripts/enrich.py finalize \
 ```
 Writes `$OUT/enriched.csv` (adds `pz_web_fact`, `pz_first_line_email`, `pz_sms_opener`) and `$OUT/report.md` (web-fact hit rate, which copy branch each lead got, segment counts, and the QA-flag list to review before sending).
 
+### Step 4 — export for the sending tool (deterministic, instant)
+```bash
+python3 scripts/enrich.py export \
+  --enriched "$OUT/enriched.csv" \
+  --out-dir "$OUT" [--drop-flagged]
+```
+Writes `$OUT/smartlead.csv` — only the columns a sender needs, with snake_case headers that become `{{merge_tags}}` on upload. **Rows with no email address, no composed opener, (and with `--drop-flagged`, low accuracy grades) are held back** into `$OUT/held_back.csv` with a reason, so nothing broken gets sent. `pz_sms_opener` is deliberately excluded from this export — it's an email tool, and cold SMS is a TCPA problem.
+
+Works for Smartlead, Instantly, GoJiberry, Lemlist — any tool that turns unrecognized CSV headers into custom variables.
+
 ## After the run
-- Deliver `enriched.csv` and surface `report.md`'s headline numbers (hit rate, branch mix, flag count).
+- Deliver `enriched.csv` (full) and `smartlead.csv` (upload-ready), and surface `report.md`'s headline numbers (hit rate, branch mix, flag count) plus how many rows were held back and why.
 - The send-ready merge fields are `pz_first_line_email` and `pz_sms_opener`. Everything else (`pz_role`, `pz_trade`, `pz_group_size_bucket`, `pz_multistate_flag`, funding, tenure) is for **segmenting into separate sequences** — a CFO/cost angle vs a CEO/growth angle, new-in-role vs legacy, funded vs not.
 - **Review `pz_qa_flags` before sending.** Rows flagged "future job-start date" or "low accuracy" should be checked or held; "no mobile" rows are email-only.
 
