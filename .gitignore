@@ -1,0 +1,26 @@
+# NEVER commit lead data or campaign output.
+# Prospect lists are client data; enriched output contains contact info.
+*.csv
+!**/config/*.csv
+*.xlsx
+webpass.json
+base.csv
+enriched.csv
+report.md
+campaign-runs/
+out/
+runs/
+
+# Local campaign configs may contain client names / offer positioning.
+# The shipped example config (contractor-gl.json) IS tracked; copies are not.
+config/*.local.json
+**/config/*.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store

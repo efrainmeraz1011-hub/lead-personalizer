@@ -1,0 +1,80 @@
+{
+  "_comment": "Contractor General Liability campaign. Edit offer + pain lines per client. Trade is resolved from SIC/NAICS codes; state x trade pain overrides plain trade pain. Copy templates in 'compose' override the script defaults.",
+
+  "offer": {
+    "product": "general liability",
+    "agency_name": "[AGENCY NAME]",
+    "sender_first_name": "[SENDER]",
+    "cta_email": "Send your dec page and I'll tell you in a day whether you're overpaying — no applications until you've seen a number.",
+    "cta_sms": "Dec page = same-day quote. Worth a look?"
+  },
+
+  "min_accuracy_grade": "B",
+  "funding_recency_days": 730,
+  "universal_hook": "same-day COIs and additional-insured endorsements",
+  "universal_pain": "GL certs that show up slower than the GC needs them",
+
+  "sic_to_trade": {
+    "1521": "residential building", "1522": "residential building",
+    "1531": "home building", "1541": "commercial building", "1542": "commercial building",
+    "1611": "highway & street", "1623": "utility line", "1629": "heavy construction",
+    "1711": "plumbing & HVAC", "1721": "painting", "1731": "electrical",
+    "1741": "masonry", "1742": "drywall & plaster", "1743": "tile & terrazzo",
+    "1751": "carpentry", "1752": "flooring", "1761": "roofing & siding",
+    "1771": "concrete", "1781": "water well drilling", "1791": "structural steel",
+    "1793": "glass & glazing", "1794": "excavation", "1795": "demolition",
+    "1796": "mechanical installation", "1799": "specialty trade"
+  },
+  "naics_to_trade": {
+    "236115": "residential building", "236118": "residential remodel",
+    "236220": "commercial building", "237110": "utility line",
+    "237310": "highway & street", "238110": "concrete",
+    "238120": "structural steel", "238130": "framing",
+    "238140": "masonry", "238160": "roofing & siding", "238170": "siding",
+    "238210": "electrical", "238220": "plumbing & HVAC",
+    "238310": "drywall & plaster", "238320": "painting",
+    "238330": "flooring", "238350": "finish carpentry",
+    "238910": "excavation", "238990": "specialty trade"
+  },
+
+  "trade_pain": {
+    "roofing & siding": "carriers non-renewing roofers or re-quoting them 30%+ higher with new hail deductibles",
+    "electrical": "completed-operations claims that surface years after the job is closed out",
+    "plumbing & HVAC": "water-damage claims that carriers now price like a separate class",
+    "excavation": "underground utility strikes and the exclusions carriers slip into the renewal",
+    "concrete": "subsidence and faulty-workmanship exclusions most operators never read",
+    "framing": "the sub-vs-employee payroll question that swings the premium either way",
+    "masonry": "height and scaffolding exposures that spike the rate",
+    "demolition": "the near-impossibility of getting placed at a fair rate at all",
+    "residential building": "warranty and construction-defect tails that follow you for years",
+    "commercial building": "additional-insured and waiver-of-subrogation demands from every GC",
+    "highway & street": "DOT and prevailing-wage jobs with contract insurance requirements nobody flags until bid day",
+    "utility line": "high-hazard classification that most agents don't shop hard enough",
+    "specialty trade": "getting classed correctly so you're not paying a general-contractor rate"
+  },
+
+  "state_trade_pain": {
+    "NY|*": "New York Labor Law 240 'action-over' exposure that carriers keep pulling back on",
+    "FL|roofing & siding": "the Florida roofing market where half the carriers stopped writing new business",
+    "CA|*": "California wildfire exclusions and the wrap-up requirements on bigger jobs",
+    "TX|roofing & siding": "storm-restoration work getting treated as its own class even with clean losses",
+    "LA|*": "the coastal-wind market pulling capacity out from under contractors"
+  },
+
+  "compose": {
+    "email": {
+      "web_fact":    "{first_name} — saw {web_fact} Growth like that usually means the GL you bought early doesn't match the payroll, jobsites, or contract requirements you carry now — and {trade_pain} is where it bites. {cta_email}",
+      "funding":     "{first_name} — congrats on the {funding_round} ({funding_amount}). New capital usually means more crews and bigger jobs fast, and the GL policy rarely keeps up. For {trade} work the gap tends to be {trade_pain}. {cta_email}",
+      "new_in_role": "{first_name} — new {role}s usually inherit a GL policy nobody has re-shopped in years. For {size_phrase} doing {trade} work, {trade_pain} is the first thing worth a fresh quote. {cta_email}",
+      "legacy":      "{first_name} — {company_age} years in, most {trade} operators are auto-renewing GL that hasn't been re-quoted in a decade. That usually means {trade_pain}, and paying for exposures you've outgrown. {cta_email}",
+      "default":     "{first_name} — most {trade} operators running {size_phrase} are dealing with {trade_pain}, plus {universal_hook} that always seem to lag the job. We place {trade} crews specifically. {cta_email}"
+    },
+    "sms": {
+      "web_fact":    "{first_name} - {sender} w/ {agency}. Saw {web_fact_short} Quick q on {company}'s GL - worth 2 min?",
+      "funding":     "{first_name} - {sender} w/ {agency}. Congrats on the {funding_round}. More crews usually outruns the GL policy - quick q?",
+      "new_in_role": "{first_name} - {sender} w/ {agency}. New {role}s usually re-shop old GL. {cta_sms}",
+      "legacy":      "{first_name} - {sender} w/ {agency}. {company_age} yrs of GL auto-renewals usually = overpaying. {cta_sms}",
+      "default":     "{first_name} - {sender} w/ {agency}. We place {trade} crews on GL other carriers drop. {cta_sms}"
+    }
+  }
+}
