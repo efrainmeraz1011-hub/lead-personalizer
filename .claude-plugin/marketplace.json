@@ -1,10 +1,10 @@
 {
-  "name": "pheidos",
+  "name": "perspicality",
   "owner": {
     "name": "Efrain Meraz"
   },
   "metadata": {
-    "description": "Pheidos marketing & outreach tooling for Claude Code.",
+    "description": "Perspicality marketing & outreach tooling for Claude Code.",
     "version": "1.2.0"
   },
   "plugins": [

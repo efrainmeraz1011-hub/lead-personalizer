@@ -15,7 +15,7 @@ triggers:
 metadata:
   version: 1.0.0
   category: marketing
-  owner: Pheidos
+  owner: Perspicality
 ---
 
 # Lead Personalizer
